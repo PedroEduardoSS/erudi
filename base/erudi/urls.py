@@ -16,8 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
+    path('', include('accounts.urls')),
+    path('portal-admin/', include('administracao.urls')),
+    path('estudante/', include('estudantes.urls')),
+    path('', RedirectView.as_view(pattern_name='accounts:dashboard_redirect', permanent=False)),
 ]

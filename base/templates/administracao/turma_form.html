@@ -1,0 +1,63 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}{% if form.instance.pk %}Editar Turma{% else %}Nova Turma{% endif %} - Erudi{% endblock %}
+
+{% block admin_content %}
+<div class="max-w-2xl bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+    <div class="mb-6 pb-4 border-b border-slate-100">
+        <h1 class="text-xl font-bold text-slate-900">
+            {% if form.instance.pk %}Editar Turma: {{ form.instance.codigo }}{% else %}Cadastrar Nova Turma{% endif %}
+        </h1>
+    </div>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Disciplina *</label>
+            {{ form.disciplina }}
+            {% if form.disciplina.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.disciplina.errors.0 }}</p>{% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Código da Turma *</label>
+                {{ form.codigo }}
+                {% if form.codigo.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.codigo.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Turno *</label>
+                {{ form.turno }}
+                {% if form.turno.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.turno.errors.0 }}</p>{% endif %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Ano Letivo *</label>
+                {{ form.ano }}
+                {% if form.ano.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.ano.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Semestre *</label>
+                {{ form.semestre }}
+                {% if form.semestre.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.semestre.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Capacidade *</label>
+                {{ form.capacidade_maxima }}
+                {% if form.capacidade_maxima.errors %}<p class="text-xs text-rose-600 mt-1">{{ form.capacidade_maxima.errors.0 }}</p>{% endif %}
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2">
+            {{ form.ativo }}
+            <label class="text-sm font-medium text-slate-700">Turma Ativa para Matrículas</label>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-6 border-t border-slate-100">
+            <a href="{% url 'administracao:turma_list' %}" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition">Cancelar</a>
+            <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-lg shadow-sm transition">Salvar Turma</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

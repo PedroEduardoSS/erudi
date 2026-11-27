@@ -1,0 +1,122 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Dashboard Administrativo - Erudi{% endblock %}
+
+{% block admin_content %}
+<div class="space-y-6">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <div class="flex items-center gap-2 mb-1">
+                <h1 class="text-2xl font-bold text-slate-900">Visão Geral da Instituição</h1>
+                {% if perfil_funcionario %}
+                <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                    {{ perfil_funcionario.get_cargo_display }} • {{ perfil_funcionario.departamento }}
+                </span>
+                {% endif %}
+            </div>
+            <p class="text-sm text-slate-500">Métricas e acompanhamento em tempo real da equipe administrativa</p>
+        </div>
+        <div class="flex gap-2">
+            <a href="{% url 'administracao:curso_create' %}" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Novo Curso
+            </a>
+            <a href="{% url 'administracao:turma_create' %}" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-plus"></i> Nova Turma
+            </a>
+        </div>
+    </div>
+
+    <!-- Cards de Métricas -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Alunos</p>
+                <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ total_estudantes }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cursos</p>
+                <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ total_cursos }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Disciplinas</p>
+                <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ total_disciplinas }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Turmas Ativas</p>
+                <p class="text-3xl font-extrabold text-slate-900 mt-1">{{ total_turmas }}</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-users-rectangle"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabelas Resumo -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Cursos Recentes -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-slate-900 text-base">Cursos Cadastrados</h3>
+                <a href="{% url 'administracao:curso_list' %}" class="text-xs font-semibold text-brand-600 hover:underline">Ver todos</a>
+            </div>
+            <div class="divide-y divide-slate-100">
+                {% for curso in cursos_recentes %}
+                    <div class="py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-semibold text-slate-800 text-sm">{{ curso.nome }}</span>
+                            <span class="block text-xs text-slate-400">Código: {{ curso.codigo }} • {{ curso.carga_horaria_total }}h</span>
+                        </div>
+                        <span class="text-xs px-2 py-0.5 rounded-full font-medium {% if curso.ativo %}bg-emerald-50 text-emerald-700{% else %}bg-slate-100 text-slate-600{% endif %}">
+                            {{ curso.ativo|yesno:"Ativo,Inativo" }}
+                        </span>
+                    </div>
+                {% empty %}
+                    <p class="text-sm text-slate-400 py-4 text-center">Nenhum curso cadastrado ainda.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Turmas Recentes -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-slate-900 text-base">Turmas em Andamento</h3>
+                <a href="{% url 'administracao:turma_list' %}" class="text-xs font-semibold text-brand-600 hover:underline">Ver todas</a>
+            </div>
+            <div class="divide-y divide-slate-100">
+                {% for turma in turmas_recentes %}
+                    <div class="py-3 flex items-center justify-between">
+                        <div>
+                            <span class="font-semibold text-slate-800 text-sm">{{ turma.disciplina.nome }}</span>
+                            <span class="block text-xs text-slate-400">Turma: {{ turma.codigo }} ({{ turma.ano }}/{{ turma.semestre }}) - {{ turma.get_turno_display }}</span>
+                        </div>
+                        <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-medium">
+                            {{ turma.vagas_restantes }} vagas
+                        </span>
+                    </div>
+                {% empty %}
+                    <p class="text-sm text-slate-400 py-4 text-center">Nenhuma turma ativa cadastrada.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

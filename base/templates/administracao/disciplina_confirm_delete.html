@@ -1,0 +1,18 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}Excluir Disciplina - Erudi{% endblock %}
+
+{% block admin_content %}
+<div class="max-w-md bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+    <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mb-4">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <h2 class="text-lg font-bold text-slate-900 mb-2">Excluir Disciplina?</h2>
+    <p class="text-sm text-slate-600 mb-6">Tem certeza de que deseja remover a disciplina <strong>"{{ object.nome }}"</strong>?</p>
+    <form method="post" class="flex justify-end gap-3">
+        {% csrf_token %}
+        <a href="{% url 'administracao:disciplina_list' %}" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition">Cancelar</a>
+        <button type="submit" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition">Confirmar Exclusão</button>
+    </form>
+</div>
+{% endblock %}

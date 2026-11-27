@@ -1,0 +1,93 @@
+{% extends 'base_student.html' %}
+
+{% block title %}Turmas & Inscrições - Erudi{% endblock %}
+
+{% block student_content %}
+<div class="space-y-8">
+    <!-- Turmas Inscritas -->
+    <div>
+        <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-900">Minhas Inscrições Atuais</h2>
+            <p class="text-sm text-slate-500">Turmas nas quais você está atualmente matriculado</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {% for item in turmas_inscritas %}
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 mb-2">
+                        {{ item.get_situacao_display }}
+                    </span>
+                    <h3 class="font-bold text-slate-800 text-base">{{ item.turma.disciplina.nome }}</h3>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Código: <span class="font-mono">{{ item.turma.codigo }}</span> • {{ item.turma.ano }}/{{ item.turma.semestre }}º Semestre
+                    </p>
+                    <p class="text-xs text-slate-500">Turno: {{ item.turma.get_turno_display }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-2 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-6 text-center text-sm text-slate-500">
+                Você não possui inscrições ativas no momento.
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Turmas Disponíveis para Matrícula -->
+    <div>
+        <div class="mb-4">
+            <h2 class="text-xl font-bold text-slate-900">Turmas Disponíveis para Inscrição</h2>
+            <p class="text-sm text-slate-500">Escolha disciplinas abertas para o semestre</p>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Disciplina</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Código</th>
+                        <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Turno / Semestre</th>
+                        <th class="px-6 py-3 text-center text-xs font-semibold text-slate-500 uppercase">Vagas</th>
+                        <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase">Ação</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-sm">
+                    {% for turma in turmas_disponiveis %}
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="font-semibold text-slate-800">{{ turma.disciplina.nome }}</span>
+                            <span class="block text-xs text-slate-400">{{ turma.disciplina.curso.nome }}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap font-mono text-xs text-slate-700">{{ turma.codigo }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-slate-600">
+                            {{ turma.get_turno_display }} ({{ turma.ano }}/{{ turma.semestre }})
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-center">
+                            <span class="font-bold text-slate-800">{{ turma.vagas_restantes }}</span> / {{ turma.capacidade_maxima }}
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-right">
+                            {% if turma.vagas_restantes > 0 %}
+                            <form method="post" action="{% url 'estudantes:matricular_turma' turma.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition">
+                                    Matricular-se
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="text-xs text-rose-600 font-semibold">Sem vagas</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-8 text-center text-sm text-slate-400">
+                            Não há novas turmas disponíveis para matrícula no momento.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

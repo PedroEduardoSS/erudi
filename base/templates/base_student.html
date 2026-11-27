@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <!-- Sidebar do Estudante -->
+    <aside class="lg:col-span-1">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm sticky top-24">
+            <div class="pb-3 mb-3 border-b border-slate-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm">Portal do Estudante</h3>
+                    <p class="text-xs text-slate-500">Área Acadêmica</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <a href="{% url 'estudantes:dashboard' %}" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-700 hover:bg-slate-100 hover:text-brand-600 transition">
+                    <i class="fa-solid fa-house w-5 text-slate-400"></i>
+                    Meu Painel
+                </a>
+                <a href="{% url 'estudantes:minhas_turmas' %}" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-700 hover:bg-slate-100 hover:text-brand-600 transition">
+                    <i class="fa-solid fa-chalkboard-user w-5 text-slate-400"></i>
+                    Minhas Turmas & Inscrições
+                </a>
+                <a href="{% url 'estudantes:boletim' %}" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-700 hover:bg-slate-100 hover:text-brand-600 transition">
+                    <i class="fa-solid fa-file-invoice w-5 text-slate-400"></i>
+                    Boletim & Notas
+                </a>
+                <a href="{% url 'estudantes:perfil' %}" class="flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg text-slate-700 hover:bg-slate-100 hover:text-brand-600 transition">
+                    <i class="fa-solid fa-id-card w-5 text-slate-400"></i>
+                    Meus Dados
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Área de Conteúdo do Estudante -->
+    <section class="lg:col-span-3">
+        {% block student_content %}{% endblock %}
+    </section>
+</div>
+{% endblock %}
